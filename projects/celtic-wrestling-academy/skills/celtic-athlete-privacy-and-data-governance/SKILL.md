@@ -17,6 +17,11 @@ Prevent unauthorized disclosure, mixing, or alteration of youth athlete informat
 - Hash and reconcile imports; flag uncertain identity matches for human review. Never auto-merge minors.
 - Document retention, deletion, export, incident response, vendor terms, and access logs.
 
+## Existing capability routing
+- Keep this project adapter focused on Celtic-specific youth-data boundaries and acceptance criteria; it is not a new identity, consent, CRM, or database system.
+- Route wrestling-record extraction/reconciliation to the existing `wrestling-extraction-suite` only when its source, permissions, and data purpose are verified. The existing `wrestling-data-sync` registry entry has no linked source in the current registry, so do not assume an executable connector exists.
+- Reuse the academy's existing authentication, authorization, household-scoping, and row-level-security implementation when verified. This skill text does not create those controls.
+
 ## Stop conditions
 HOLD real youth data when identity conflicts, consent, authorization, rights, vendor retention, or security tests are unresolved. Synthetic data is not a substitute for production security tests.
 
