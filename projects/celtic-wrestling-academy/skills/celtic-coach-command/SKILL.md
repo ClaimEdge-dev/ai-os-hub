@@ -15,6 +15,11 @@ Give coaches a practical command view while keeping coach-only information separ
 5. Require server-side authorization and least-privilege checks before any real roster, contact, attendance, or performance data is shown.
 6. Test mobile usability and role-denial behavior when a backend exists.
 
+## Existing capability routing
+- Keep this adapter focused on Celtic coach workflows, approved resource organization, and role boundaries.
+- Delegate analytics, Elo/bracket analysis, and opponent scouting to the existing `wrestling-analytics-coach`, `wrestling-intelligence-master`, and `wrestling-opponent-scout` capabilities when their source and runtime availability are verified.
+- The registry currently lists `wrestling-analytics-coach` and `wrestling-opponent-scout` without GitHub source links; treat them as registry entries, not verified executable tools. Do not duplicate or silently install them.
+
 ## Safeguards
 No direct messaging, roster exports, athlete data changes, or coach-account provisioning without authorization and working identity/role controls.
 
