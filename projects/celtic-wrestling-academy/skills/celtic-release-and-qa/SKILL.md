@@ -17,6 +17,11 @@ Prevent untested or inaccurately described Celtic changes from being treated as 
 7. Keep production deployment separate from preview acceptance and require explicit owner approval.
 8. Preserve a known-good rollback reference.
 
+## Existing capability routing
+- Reuse the DEBO repository's existing security, bootstrap-integrity, and R129 agent-execution validation workflows; do not create parallel QA frameworks.
+- Use the existing GitHub Actions and protected Vercel preview as the evidence sources. Do not treat a local/source-only check as browser acceptance.
+- Keep this adapter as the Celtic release checklist and evidence formatter, not a replacement test runner or deployment system.
+
 ## Status vocabulary
 Use PROPOSED, BUILT, TESTED, REVIEWED, APPROVED, MERGED, DEPLOYED, LIVE, HOLD, and BLOCKED precisely. A passing synthetic test is not physical-device acceptance. HTTP 200 is not proof of correct authenticated behavior.
 
