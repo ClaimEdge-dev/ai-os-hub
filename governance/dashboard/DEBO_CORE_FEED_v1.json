@@ -137,7 +137,7 @@
   "source_files": [
     {
       "path": "DEBO_BOOTSTRAP.md",
-      "sha256": "86df1652dec7be2608396029bf9bc71bc22ecf35c90193ac5c6d4fdc434b96de"
+      "sha256": "44dc1141cecd03746edae668557fbec3e5fd8f7448314a04653260037487db96"
     },
     {
       "path": "governance/DEBO_RUNTIME_BOOTSTRAP_v2.md",
@@ -145,7 +145,7 @@
     },
     {
       "path": "governance/runtime-briefs/DEBO.md",
-      "sha256": "ee7851515be29e8aa1088813770009a576a620dbad4692c5120e4bf397c7e293"
+      "sha256": "e85c713c022f81f29491dd3e3a49718d956ec6a62b31f7d6d5a1ba68f1370198"
     }
   ],
   "source_repository": "ClaimEdge-dev/ai-os-hub",
