@@ -88,6 +88,10 @@ When asked to review/audit the library:
 | Two skills overlap | MERGE — fold into canonical, retire other in registry |
 | True gap | BUILD — then register + push to GitHub |
 
+## Curated public GitHub resource intake (v2.4)
+
+For a GitHub awesome list, external plugin/skill catalog, or repo-of-repos review, use [GitHub curated-resource intake reference](references/github-resource-intake-v1.md). Verify the list's exact SHA and each shortlisted dependency's current repository/license and supported access. Compare against DEBO's installed and authorized tools before suggesting an installation. Use the existing weekly System Scout; never duplicate its job. Promote only through source branch, tests, independent review, registry reconciliation and explicit owner/permission gates. The short owner-facing execution prompt is in [DEBO_GITHUB_RESOURCE_INTAKE_v1.md](../../prompts/DEBO_GITHUB_RESOURCE_INTAKE_v1.md). This new procedure is source-drafted until reviewed, not automatically enabled in ChatGPT.
+
 ## Plugin capability and source-verification gate (v2.2)
 
 **Use the existing canonical auditor, not a second factory.** Start from `tools/debo_skill_delta.py`, its `--include-projects` opt-in, `SKILL_REGISTRY.md`, and the current Notion Skill Registry. Never interpret an ACTIVE catalog label, a blank Notion skill page, or a GitHub SKILL.md as an installed/runtime-tested agent. For project skills, preserve the `project/<project>/<skill>` ID and business-owner boundary. Check the R141 crosswalk before changing any of its 13 verified mappings.
