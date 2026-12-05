@@ -24,6 +24,40 @@ class ReleaseGuardTests(unittest.TestCase):
         self.assertEqual(len(batch([Task("task", "release")], {"task"}, set())["approval"]), 1)
     def test_independent_task(self):
         self.assertEqual(decide(Task("task", "read_source"), {"other"}, {"other"})[0], "AUTO")
+    def test_failed_dependency_invalidates_completed_chain(self):
+        result = batch([
+            Task("verify", "run_local_tests", ("summary",)),
+            Task("summary", "read_source", ("input",)),
+            Task("unrelated", "read_source"),
+        ], {"summary"}, {"input"})
+        self.assertEqual([record["task_id"] for record in result["auto"]], ["unrelated"])
+        self.assertEqual({record["task_id"] for record in result["blocked"]}, {"summary", "verify"})
+
+    def test_failed_cycle_terminates_without_releasing_dependents(self):
+        result = batch([
+            Task("first", "read_source", ("second",)),
+            Task("second", "read_source", ("first",)),
+            Task("verify", "run_local_tests", ("second",)),
+        ], {"first", "second"}, {"first"})
+        self.assertEqual(result["auto"], [])
+        self.assertEqual({record["task_id"] for record in result["blocked"]}, {"first", "second", "verify"})
+
+    def test_healthy_completed_chain_still_allows_followup(self):
+        result = batch([
+            Task("summary", "read_source", ("input",)),
+            Task("verify", "run_local_tests", ("summary",)),
+        ], {"input", "summary"}, set())
+        self.assertEqual([record["task_id"] for record in result["auto"]], ["verify"])
+        self.assertEqual(result["blocked"], [])
+
+    def test_failed_chain_does_not_bypass_owner_gate(self):
+        result = batch([
+            Task("summary", "read_source", ("input",)),
+            Task("release", "release", ("summary",)),
+        ], {"summary", "release"}, {"input"})
+        self.assertEqual([record["task_id"] for record in result["approval"]], ["release"])
+        self.assertEqual(result["auto"], [])
+
     def capsule(self, time, label):
         c = new_capsule("DEBO", "SYNTHETIC", "Review", "PROPOSED", label, "Verify")
         c["as_of_utc"] = time
